@@ -5,91 +5,72 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Public Valley Anime Hub</title>
+
 <style>
 *{box-sizing:border-box}
 body{
-margin:0;
-background:#090711;
-color:white;
-font-family:Arial,sans-serif;
+ margin:0;background:#090711;color:white;
+ font-family:Arial,sans-serif;
 }
 header{
-padding:20px;
-background:#160d25;
-border-bottom:1px solid #7134a5;
-display:flex;
-justify-content:space-between;
-align-items:center;
-flex-wrap:wrap;
-gap:12px;
+ background:#160d25;padding:17px;
+ border-bottom:1px solid #8738bd;
+ display:flex;justify-content:space-between;
+ align-items:center;flex-wrap:wrap;gap:12px;
 }
-.logo{font-size:22px;font-weight:bold;color:#c084fc}
-nav a{color:white;text-decoration:none;margin:8px;font-size:14px}
+.logo{font-size:21px;font-weight:bold;color:#d8b4fe}
+nav a{color:white;text-decoration:none;margin:7px;font-size:14px}
 .hero{
-text-align:center;
-padding:65px 15px;
-background:linear-gradient(135deg,#34105b,#090711);
+ text-align:center;padding:65px 15px;
+ background:linear-gradient(135deg,#461078,#090711);
 }
-.hero h1{font-size:34px;color:#d8b4fe}
-.hero p{color:#d0c0df}
+.hero h1{color:#e9d5ff;font-size:32px}
+.hero p{color:#d5c2e8}
 .btn{
-display:inline-block;
-background:#9333ea;
-color:white;
-padding:13px 22px;
-border-radius:9px;
-text-decoration:none;
-font-weight:bold;
-margin-top:12px;
+ display:inline-block;background:#9333ea;
+ color:white;padding:12px 20px;border:0;
+ border-radius:9px;text-decoration:none;
+ font-weight:bold;cursor:pointer;margin:5px;
 }
 section{padding:30px 6%}
 h2{color:#d8b4fe}
-.search{
-width:100%;
-padding:15px;
-background:#171222;
-border:1px solid #7134a5;
-border-radius:10px;
-color:white;
-font-size:16px;
-margin:12px 0 25px;
+.search,input,textarea{
+ width:100%;padding:13px;margin:8px 0;
+ background:#171222;color:white;
+ border:1px solid #7134a5;border-radius:9px;
+ font-size:15px;
 }
 .grid{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
-gap:17px;
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+ gap:17px;
 }
 .card{
-background:#171222;
-border:1px solid #38204e;
-border-radius:13px;
-overflow:hidden;
+ background:#171222;border:1px solid #38204e;
+ border-radius:13px;overflow:hidden;
 }
 .cover{
-height:145px;
-display:flex;
-align-items:center;
-justify-content:center;
-text-align:center;
-padding:12px;
-background:linear-gradient(145deg,#6826a0,#171126);
-font-size:22px;
-font-weight:bold;
+ height:160px;width:100%;object-fit:cover;
+ background:linear-gradient(145deg,#6826a0,#171126);
+ display:flex;align-items:center;
+ justify-content:center;text-align:center;
+ font-size:22px;font-weight:bold;
 }
-.card h3{font-size:16px;margin:13px}
-.card p{font-size:13px;color:#b9a9c8;margin:0 13px 15px}
-.join{
-text-align:center;
-background:#170e25;
-padding:40px 15px;
+.card h3{margin:13px}
+.card p{font-size:13px;color:#c3b1d2;margin:0 13px 15px}
+.card button{margin:0 10px 12px}
+#adminPanel{
+ display:none;background:#171222;
+ border:1px solid #8738bd;
+ border-radius:12px;padding:18px;
+ margin-top:20px;
 }
-footer{
-text-align:center;
-padding:25px;
-color:#9988aa;
-}
+.join{text-align:center;background:#170e25;padding:40px 15px}
+footer{text-align:center;padding:25px;color:#9988aa}
+.small{font-size:12px;color:#b9a9c8}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -104,53 +85,36 @@ color:#9988aa;
 <div class="hero" id="home">
 <h1>WELCOME TO PUBLIC VALLEY</h1>
 <p>Your Anime World. Your Community.</p>
-<a class="btn" href="#anime">Explore Anime</a>
+<a class="btn" href="#anime">EXPLORE ANIME</a>
 </div>
 
 <section id="anime">
 <h2>✦ Anime Collection</h2>
 
-<input class="search" id="search"
+<input id="search" class="search"
 placeholder="🔍 Search your favourite anime...">
 
-<div class="grid" id="animeGrid">
+<div class="grid" id="animeGrid"></div>
 
-<div class="card">
-<div class="cover">NARUTO</div>
-<h3>Naruto</h3>
-<p>Action • Adventure</p>
-</div>
+<button class="btn" onclick="adminLogin()">
+🔐 ADMIN PANEL
+</button>
 
-<div class="card">
-<div class="cover">ONE PIECE</div>
-<h3>One Piece</h3>
-<p>Adventure • Fantasy</p>
-</div>
+<div id="adminPanel">
+<h2>✦ Admin Dashboard</h2>
+<p class="small">Add new anime to your collection.</p>
 
-<div class="card">
-<div class="cover">DEMON SLAYER</div>
-<h3>Demon Slayer</h3>
-<p>Action • Fantasy</p>
-</div>
+<input id="animeName" placeholder="Anime name">
+<input id="animeGenre" placeholder="Anime genre">
+<input id="animeImage" placeholder="Poster image URL (optional)">
+<textarea id="animeDesc" placeholder="Anime description"></textarea>
 
-<div class="card">
-<div class="cover">JUJUTSU KAISEN</div>
-<h3>Jujutsu Kaisen</h3>
-<p>Action • Supernatural</p>
-</div>
+<button class="btn" onclick="saveAnime()">ADD ANIME</button>
+<button class="btn" onclick="logout()">LOG OUT</button>
 
-<div class="card">
-<div class="cover">ATTACK ON TITAN</div>
-<h3>Attack on Titan</h3>
-<p>Action • Drama</p>
-</div>
-
-<div class="card">
-<div class="cover">SOLO LEVELING</div>
-<h3>Solo Leveling</h3>
-<p>Action • Fantasy</p>
-</div>
-
+<p class="small">
+You can edit or delete anime using the buttons on each card.
+</p>
 </div>
 </section>
 
@@ -168,16 +132,170 @@ target="_blank">JOIN DISCORD</a>
 </footer>
 
 <script>
-document.getElementById("search").addEventListener("input",function(){
-const query=this.value.toLowerCase();
 
-document.querySelectorAll(".card").forEach(card=>{
-card.style.display=
-card.innerText.toLowerCase().includes(query)
-?"block":"none";
-});
-});
+// Change this PIN before using Admin Mode.
+// This is only a basic browser-side lock.
+const ADMIN_PIN = "CHANGE-ME-1234";
+
+const defaults = [
+{name:"Naruto",genre:"Action • Adventure",desc:"A ninja's journey to become Hokage.",image:""},
+{name:"One Piece",genre:"Adventure • Fantasy",desc:"The journey to find the legendary treasure.",image:""},
+{name:"Demon Slayer",genre:"Action • Fantasy",desc:"A boy fights demons to save his sister.",image:""},
+{name:"Jujutsu Kaisen",genre:"Action • Supernatural",desc:"A supernatural battle against curses.",image:""},
+{name:"Attack on Titan",genre:"Action • Drama",desc:"Humanity fights for survival.",image:""},
+{name:"Solo Leveling",genre:"Action • Fantasy",desc:"A hunter rises from weakness to power.",image:""}
+];
+
+let anime = JSON.parse(localStorage.getItem("pvAnime")) || defaults;
+let editing = -1;
+let isAdmin = false;
+
+function saveData(){
+ localStorage.setItem("pvAnime",JSON.stringify(anime));
+}
+
+function render(){
+ const grid=document.getElementById("animeGrid");
+ const query=document.getElementById("search").value.toLowerCase();
+
+ grid.innerHTML="";
+
+ anime.forEach((item,index)=>{
+  if(!(item.name+" "+item.genre+" "+item.desc).toLowerCase().includes(query)) return;
+
+  const card=document.createElement("div");
+  card.className="card";
+
+  const cover=document.createElement("div");
+  cover.className="cover";
+
+  if(item.image){
+   const img=document.createElement("img");
+   img.src=item.image;
+   img.alt=item.name;
+   img.style.cssText="width:100%;height:160px;object-fit:cover";
+   img.onerror=()=>{cover.textContent=item.name};
+   cover.appendChild(img);
+  }else{
+   cover.textContent=item.name;
+  }
+
+  const title=document.createElement("h3");
+  title.textContent=item.name;
+
+  const genre=document.createElement("p");
+  genre.textContent=item.genre;
+
+  const desc=document.createElement("p");
+  desc.textContent=item.desc;
+
+  card.append(cover,title,genre,desc);
+
+  if(isAdmin){
+   const edit=document.createElement("button");
+   edit.className="btn";
+   edit.textContent="EDIT";
+   edit.onclick=()=>editAnime(index);
+
+   const del=document.createElement("button");
+   del.className="btn";
+   del.textContent="DELETE";
+   del.onclick=()=>deleteAnime(index);
+
+   card.append(edit,del);
+  }
+
+  grid.appendChild(card);
+ });
+}
+
+document.getElementById("search").addEventListener("input",render);
+
+function adminLogin(){
+ if(isAdmin){
+  document.getElementById("adminPanel").style.display="block";
+  return;
+ }
+
+ const pin=prompt("Enter Admin PIN:");
+
+ if(pin===ADMIN_PIN){
+  isAdmin=true;
+  document.getElementById("adminPanel").style.display="block";
+  render();
+  alert("Welcome Admin!");
+ }else if(pin!==null){
+  alert("Wrong PIN!");
+ }
+}
+
+function saveAnime(){
+ if(!isAdmin)return;
+
+ const name=document.getElementById("animeName").value.trim();
+ const genre=document.getElementById("animeGenre").value.trim();
+ const image=document.getElementById("animeImage").value.trim();
+ const desc=document.getElementById("animeDesc").value.trim();
+
+ if(!name){
+  alert("Please enter anime name!");
+  return;
+ }
+
+ const item={name,genre,desc,image};
+
+ if(editing===-1){
+  anime.push(item);
+ }else{
+  anime[editing]=item;
+ }
+
+ saveData();
+ clearForm();
+ render();
+ alert("Anime saved!");
+}
+
+function editAnime(index){
+ editing=index;
+ const item=anime[index];
+
+ document.getElementById("animeName").value=item.name;
+ document.getElementById("animeGenre").value=item.genre;
+ document.getElementById("animeImage").value=item.image;
+ document.getElementById("animeDesc").value=item.desc;
+
+ document.getElementById("adminPanel").style.display="block";
+ document.getElementById("animeName").scrollIntoView();
+}
+
+function deleteAnime(index){
+ if(!isAdmin)return;
+
+ if(confirm("Delete this anime?")){
+  anime.splice(index,1);
+  saveData();
+  render();
+ }
+}
+
+function clearForm(){
+ editing=-1;
+ document.getElementById("animeName").value="";
+ document.getElementById("animeGenre").value="";
+ document.getElementById("animeImage").value="";
+ document.getElementById("animeDesc").value="";
+}
+
+function logout(){
+ isAdmin=false;
+ document.getElementById("adminPanel").style.display="none";
+ render();
+}
+
+render();
+
 </script>
-
 </body>
 </html>
+
